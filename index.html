@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Style Bottom Nav</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{
+  background:transparent;
+  height:100vh;
+  overflow:hidden;
+}
+
+.absolute-iframe {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 150vh;
+  border: none;
+}
+
+/* ===== APP ===== */
+.app{
+  position:relative;
+  width:100%;
+  height:100vh;
+}
+
+/* ===== SCREENS ===== */
+.screen{
+  position:absolute;
+  inset:0;
+  padding:20px;
+  padding-bottom:120px;
+  opacity:0;
+  transform:translateX(30px);
+  transition:.4s ease;
+  overflow-y:auto;
+}
+.screen.active{
+  opacity:1;
+  transform:translateX(0);
+  z-index:1;
+}
+
+/* ===== BOTTOM NAV ===== */
+.navigation{
+  position:fixed;
+  bottom:16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:360px;
+  height:72px;
+
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  border-radius:22px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+.navigation ul{
+  position:relative;
+  display:flex;
+  width:100%;
+  justify-content:space-around;
+}
+
+/* ===== MENU ITEM ===== */
+.navigation ul li{
+  list-style:none;
+  width:64px;
+  height:64px;
+  position:relative;
+  z-index:2;
+}
+.navigation ul li a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  height:100%;
+  color:#111;
+  cursor:pointer;
+  user-select:none;
+}
+
+.icon{
+  font-size:1.4em;
+  transition:.35s ease;
+}
+.text{
+  font-size:.7em;
+  opacity:0;
+  transform:translateY(6px);
+  transition:.35s ease;
+}
+
+.list.active .icon{
+  transform:translateY(-10px);
+}
+.list.active .text{
+  opacity:1;
+  transform:translateY(2px);
+}
+/* =============================book============================================ */
+
+
+/* ===== HIDE SCROLLBAR (BOOKS PAGE) ===== */
+.books-page {
+  overflow-y: auto;
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE / Edge cũ */
+}
+
+.books-page::-webkit-scrollbar {
+  display: none;                /* Chrome / Safari */
+}
+
+.books-page {
+  display: flex;
+  flex-direction: column;
+  height: 81vh;
+  gap: 12px;
+}
+
+.books-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.books-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.books-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sheet-wrapper {
+  flex: 1;
+  background: var(--card-bg);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.sheet-wrapper iframe {
+  width: 100%;
+  height: 125vh;
+  border: none;
+}
+
+
+/* ===== EMBED BOX ===== */
+.embed-box{
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.06);
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+/* header */
+.embed-header{
+  height:48px;
+  padding:0 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:14px;
+  font-weight:500;
+  background:rgba(0,0,0,0.35);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.embed-actions{
+  display:flex;
+  gap:8px;
+}
+
+.embed-btn{
+  padding:5px 12px;
+  font-size:12px;
+  border:none;
+  border-radius:8px;
+  background:#00ff99;
+  color:#000;
+  cursor:pointer;
+}
+
+.embed-btn.outline{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.4);
+  color:#fff;
+}
+
+/* content */
+.embed-content{
+  flex:1;
+  position:relative;
+}
+
+/* iframe full */
+.embed-content iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+/* ẨN SCROLL BAR iframe wrapper (nếu có) */
+.embed-content::-webkit-scrollbar{
+  display:none;
+}
+
+/* ==================================book============================== */
+/* ===== DASHBOARD EMBED (HOME) ===== */
+.dashboard-box{
+  margin-top:16px;
+
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+
+  border-radius:18px;
+  overflow:hidden;
+
+  box-shadow:
+    0 8px 24px rgba(0,0,0,.18),
+    inset 0 0 0 1px rgba(255,255,255,.25);
+}
+
+/* HEADER */
+.dashboard-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:12px 16px;
+  font-size:.85em;
+  font-weight:500;
+
+  background:rgba(255,255,255,.25);
+}
+
+.dashboard-header small{
+  font-size:.75em;
+  opacity:.7;
+}
+
+/* IFRAME */
+.dashboard-box iframe{
+  width:100%;
+  height:125vh; /* ông chỉnh cao thấp ở đây */
+  border:none;
+  background:#fff;
+}
+
+
+/* ===== COLOROS SETTINGS ===== */
+.cos-group{
+  margin-top:14px;
+  border-radius:18px;
+  overflow:hidden;
+
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+/* ITEM */
+.cos-item{
+  height:56px;
+  padding:0 16px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  font-size:.9em;
+}
+
+/* DIVIDER (nhẹ như ColorOS) */
+.cos-item + .cos-item{
+  border-top:1px solid rgba(255,255,255,0.15);
+}
+
+/* LEFT */
+.cos-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.cos-icon{
+  font-size:1.1em;
+  width:22px;
+  text-align:center;
+}
+
+/* RIGHT */
+.cos-item small{
+  opacity:.6;
+  font-size:.75em;
+}
+
+/* BUTTON */
+.cos-btn{
+  padding:6px 14px;
+  border:none;
+  border-radius:999px;
+  font-size:.75em;
+}
+.cos-btn.danger{
+  background:#ff4d4f;
+  color:#fff;
+}
+
+/* SWITCH – ColorOS style */
+.cos-switch{
+  position:relative;
+  width:42px;
+  height:22px;
+}
+.cos-switch input{
+  opacity:0;
+  width:0;
+  height:0;
+}
+.cos-switch span{
+  position:absolute;
+  inset:0;
+  background:#ccc;
+  border-radius:999px;
+  transition:.3s;
+}
+.cos-switch span::before{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  top:2px;
+  left:2px;
+  background:#fff;
+  border-radius:50%;
+  transition:.3s;
+}
+.cos-switch input:checked + span{
+  background:#4cd964; /* xanh ColorOS */
+}
+.cos-switch input:checked + span::before{
+  transform:translateX(20px);
+}
+.no-anim .screen{
+  transition:none !important;
+}
+
+
+/* ===== INDICATOR (FIX CHUẨN) ===== */
+.indicator{
+  position:absolute;
+  top:4px;
+  left:0;
+
+  width:64px;
+  height:64px;
+
+  background:rgba(255,255,255,0.5);
+  backdrop-filter:blur(20px);
+  border-radius:18px;
+
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+  z-index:1;
+}
+
+/* ===== DEMO SCREEN COLOR ===== */
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SCREENS -->
+  <div class="screen active" id="home">
+
+  <h2></h2>
+
+  <div class="dashboard-box">
+
+    <iframe 
+      src="https://nkhanh208.github.io/thuvien/"
+      loading="lazy">
+    </iframe>
+  </div>
+
+</div>
+
+  <!-- <div class="screen" id="profile">
+    <h2>👤 Profile</h2>
+    <p>Thông tin admin</p>
+  </div> -->
+
+  <div class="screen" id="message">
+
+  <div class="embed-box">
+    <!-- <div class="embed-header">
+      <span>📩 Feedback Data</span>
+      <div class="embed-actions">
+        <button class="embed-btn">Reload</button>
+        <button class="embed-btn outline">Open</button>
+      </div>
+    </div> -->
+
+    <div class="embed-content">
+      <!-- SAU NÀY CHỈ CẦN THAY iframe -->
+      <iframe 
+  src="https://linhkim247.github.io/view/"
+  loading="lazy"
+  class="absolute-iframe">
+</iframe>
+
+    </div>
+  </div>
+
+</div>
+
+
+  <div class="screen" id="photos">
+    <section class="page books-page active">
+  <!-- <div class="books-header">
+    <h2>📚 Quản lý sách</h2>
+    <div class="books-actions">
+      <button class="btn" onclick="reloadSheet()">Reload</button>
+      <button class="btn outline" onclick="openSheet()">Open Sheet</button>
+    </div>
+  </div> -->
+
+  <div class="sheet-wrapper">
+    <iframe 
+		src="https://docs.google.com/spreadsheets/d/1vm1CYIA4ylAHQl5rRtO-5JFDL4VVymIKjoEkCjb3Qxw/edit?usp=sharing"
+		style="width:100%; height:100%; border:none;">
+	</iframe>
+  </div>
+</section>
+  </div>
+
+  <div class="screen" id="settings">
+
+  <h2>⚙️ Cài đặt</h2>
+
+  <!-- GROUP: Trải nghiệm -->
+  <div class="cos-group">
+
+    <div class="cos-item">
+      <div class="cos-left">
+        <span class="cos-icon">📌</span>
+        <span>Ghi nhớ tab đang mở</span>
+      </div>
+      <label class="cos-switch">
+        <input type="checkbox" id="saveTab" checked>
+        <span></span>
+      </label>
+    </div>
+
+    <div class="cos-item">
+      <div class="cos-left">
+        <span class="cos-icon">📱</span>
+        <span>Ẩn thanh điều hướng</span>
+      </div>
+      <label class="cos-switch">
+        <input type="checkbox" id="hideNav">
+        <span></span>
+      </label>
+    </div>
+
+    <div class="cos-item">
+      <div class="cos-left">
+        <span class="cos-icon">✨</span>
+        <span>Hiệu ứng chuyển tab</span>
+      </div>
+      <label class="cos-switch">
+        <input type="checkbox" id="toggleAnim" checked>
+        <span></span>
+      </label>
+    </div>
+
+  </div>
+
+  <!-- GROUP: Giao diện -->
+  <div class="cos-group">
+
+    <div class="cos-item">
+      <div class="cos-left">
+        <span class="cos-icon">🔠</span>
+        <span>Cỡ chữ giao diện</span>
+      </div>
+      <small id="fontSizeLabel">Vừa</small>
+    </div>
+
+    <div class="cos-item">
+      <div class="cos-left">
+        <span class="cos-icon">🎨</span>
+        <span>Kiểu chữ</span>
+      </div>
+      <small>Poppins</small>
+    </div>
+	<div class="cos-item">
+      <div class="cos-left">
+        <span class="cos-icon">⚙️</span>
+        <span>Phiên bản</span>
+      </div>
+      <small>COS 13.0.10</small>
+    </div>
+	<div class="cos-item">
+      <div class="cos-left">
+        <span class="cos-icon">⚙️</span>
+        <span>Nhà phát hành</span>
+      </div>
+      <small style="font-weight: bold; font-size: large;">CDUI</small>
+    </div>
+
+  </div>
+
+</div>
+
+
+  <!-- NAV -->
+  <div class="navigation">
+    <ul>
+      <div class="indicator"></div>
+
+      <li class="list active" data-tab="home">
+        <a>
+          <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+          <span class="text">Home</span>
+        </a>
+      </li>
+
+      <!-- <li class="list" data-tab="profile">
+        <a>
+          <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+          <span class="text">Profile</span>
+        </a>
+      </li> -->
+
+      <li class="list" data-tab="message">
+        <a>
+          <span class="icon"><ion-icon name="chatbubble-outline"></ion-icon></span>
+          <span class="text">Chat</span>
+        </a>
+      </li>
+
+      <li class="list" data-tab="photos">
+        <a>
+          <span class="icon"><ion-icon name="book-outline"></ion-icon></span>
+          <span class="text">Books</span>
+        </a>
+      </li>
+
+      <li class="list" data-tab="settings">
+        <a>
+          <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+          <span class="text">Set</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+<script>
+const items = document.querySelectorAll('.list');
+const screens = document.querySelectorAll('.screen');
+const indicator = document.querySelector('.indicator');
+
+function moveIndicator(el){
+  indicator.style.transform = `translateX(${el.offsetLeft}px)`;
+}
+
+// init
+moveIndicator(document.querySelector('.list.active'));
+
+items.forEach(item=>{
+  item.onclick = ()=>{
+    items.forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+
+    moveIndicator(item);
+
+    const tab = item.dataset.tab;
+    screens.forEach(s=>{
+      s.classList.toggle('active', s.id === tab);
+    });
+  }
+});
+// ===== SAVE TAB =====
+const saveTabToggle = document.getElementById('saveTab');
+const hideNavToggle = document.getElementById('hideNav');
+const animToggle = document.getElementById('toggleAnim');
+const nav = document.querySelector('.navigation');
+
+/* LOAD SETTINGS */
+if(localStorage.getItem('saveTab') === 'false'){
+  saveTabToggle.checked = false;
+}
+
+if(localStorage.getItem('hideNav') === 'true'){
+  hideNavToggle.checked = true;
+  nav.style.display = 'none';
+}
+
+if(localStorage.getItem('anim') === 'false'){
+  animToggle.checked = false;
+  document.body.classList.add('no-anim');
+}
+
+/* SAVE TAB STATE */
+items.forEach(item=>{
+  item.addEventListener('click',()=>{
+    if(saveTabToggle.checked){
+      localStorage.setItem('activeTab', item.dataset.tab);
+    }
+  });
+});
+
+/* RESTORE TAB */
+const savedTab = localStorage.getItem('activeTab');
+if(savedTab){
+  document.querySelector(`.list[data-tab="${savedTab}"]`)?.click();
+}
+
+/* TOGGLES */
+saveTabToggle.onchange = e=>{
+  localStorage.setItem('saveTab', e.target.checked);
+};
+
+hideNavToggle.onchange = e=>{
+  localStorage.setItem('hideNav', e.target.checked);
+  nav.style.display = e.target.checked ? 'none' : 'flex';
+};
+
+animToggle.onchange = e=>{
+  localStorage.setItem('anim', e.target.checked);
+  document.body.classList.toggle('no-anim', !e.target.checked);
+};
+
+</script>
+
+</body>
+</html>
